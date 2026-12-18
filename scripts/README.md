@@ -37,6 +37,8 @@ Each event also contains these values, which a user selects one time:
 - `TelemetryDeck.Device.platform`: `iOS`, `Web` or `Android`
 - `TelemetryDeck.AppInfo.version`: `2.1`, `2.2` or `2.3`
 
+The start event also contains `TelemetryDeck.DIGA.Treatment.payer`: `statutoryInsurance` for 85% of the users, `selfPayer` for the other 15%.
+
 ## Limits
 
 - The SDK always uses the current time for an event. The script changes `receivedAt` of each queued event before it sends the batch.

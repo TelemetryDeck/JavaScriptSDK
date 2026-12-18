@@ -18,6 +18,7 @@ const DAY = 86_400_000;
 const DAYS_BACK = 200;
 const SKIP_CHANCE = 0.1;
 const FINISH_CHANCE = 0.66;
+const STATUTORY_CHANCE = 0.85;
 const BATCH_SIZE = 500;
 
 const now = Date.now();
@@ -66,7 +67,11 @@ for (let index = 0; index < Number(userCount); index++) {
     'TelemetryDeck.DIGA.Treatment.started',
     start,
     { clientUser, sessionID: randomID() },
-    device
+    {
+      ...device,
+      'TelemetryDeck.DIGA.Treatment.payer':
+        Math.random() < STATUTORY_CHANCE ? 'statutoryInsurance' : 'selfPayer',
+    }
   );
 
   for (let day = 0; day <= treatmentDays; day++) {
